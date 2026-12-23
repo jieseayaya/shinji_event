@@ -430,6 +430,12 @@ body {
     transition: color var(--transition-speed) var(--transition-ease);
 }
 
+.card-chevron svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
 .toast {
     position: fixed;
     left: 50%;
