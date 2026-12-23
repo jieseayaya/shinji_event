@@ -1,0 +1,453 @@
+:root {
+    /* 頁面背景與基礎文字顏色 */
+    --bg-page: #e3e8ec;
+    --toolbar-border: rgba(35, 51, 61, 0.1);
+    --heading-color: #23333d;
+    --subtitle-color: #6b7d88;
+
+    /* 動畫速度與曲線（cubic-bezier 讓展開與變色更柔和） */
+    --transition-speed: 0.38s;
+    --transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* 卡片共用圓角 */
+    --card-radius: 6px;
+}
+
+/* 主題 1：藍色卡片（張青曼告白） */
+[data-theme="blue"] {
+    --card-bg: #c9dce4;
+    --check-bg: #69a6ba;
+    --badge-bg: rgba(105, 166, 186, 0.22);
+    --badge-text: #4a7c8f;
+    --title-color: #3c4b54;
+    --detail-color: #3a5564;
+    --chevron-color: rgba(60, 75, 84, 0.45);
+    --active-shadow: 0 10px 24px -10px rgba(31, 163, 199, 0.45);
+}
+[data-theme="blue"].is-active {
+    --card-bg: #7dbbd9;
+    --check-bg: #1fa3c7;
+    --badge-bg: rgba(31, 163, 199, 0.24);
+    --badge-text: #0f6d88;
+    --title-color: #1b2d38;
+    --detail-color: #2e4654;
+    --chevron-color: rgba(27, 45, 56, 0.65);
+}
+
+/* 主題 2：粉色卡片（阿臣第三次遭遇綁架）— 預設淺粉，點擊後變深粉紅 */
+[data-theme="pink"] {
+    --card-bg: #e2ced2;
+    --check-bg: #bc8a94;
+    --badge-bg: rgba(188, 138, 148, 0.24);
+    --badge-text: #a8707b;
+    --title-color: #3f3538;
+    --detail-color: #54373f;
+    --chevron-color: rgba(63, 53, 56, 0.42);
+    --active-shadow: 0 10px 24px -10px rgba(201, 88, 114, 0.4);
+}
+[data-theme="pink"].is-active {
+    --card-bg: #dfbac3;
+    --check-bg: #c95872;
+    --badge-bg: rgba(201, 88, 114, 0.2);
+    --badge-text: #8f2f46;
+    --title-color: #24161a;
+    --detail-color: #4b2d35;
+    --chevron-color: rgba(36, 22, 26, 0.62);
+}
+
+/* 主題 3：米黃／琥珀卡片（阿臣被盆栽砸中右臂骨裂）— 預設淺粉，點擊後變黃色 */
+[data-theme="yellow"] {
+    --card-bg: #e2ced2;
+    --check-bg: #bc8a94;
+    --badge-bg: rgba(188, 138, 148, 0.24);
+    --badge-text: #a8707b;
+    --title-color: #3f3538;
+    --detail-color: #54373f;
+    --chevron-color: rgba(63, 53, 56, 0.42);
+    --active-shadow: 0 10px 24px -10px rgba(224, 178, 44, 0.4);
+}
+[data-theme="yellow"].is-active {
+    --card-bg: #e4dbb8;
+    --check-bg: #e0b22c;
+    --badge-bg: rgba(224, 178, 44, 0.22);
+    --badge-text: #9a740e;
+    --title-color: #111518;
+    --detail-color: #2c2a24;
+    --chevron-color: rgba(17, 21, 24, 0.6);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    min-height: 100%;
+    background-color: var(--bg-page);
+    color: var(--heading-color);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.app-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: rgba(227, 232, 236, 0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--toolbar-border);
+}
+
+.toolbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #4f6370;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.toolbar-btn:hover {
+    background-color: rgba(35, 51, 61, 0.08);
+    color: var(--heading-color);
+}
+
+.toolbar-btn:active {
+    transform: scale(0.94);
+}
+
+.toolbar-btn svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+/* 工具列中的 T 文字圖示 */
+.toolbar-text-icon {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* Save 按鈕樣式 */
+.save-btn {
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0 10px;
+}
+
+/* 輕量級選單（點擊右上角三個點可重設狀態） */
+.menu-wrapper {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 132px;
+    background: #f5f8fa;
+    border: 1px solid rgba(35, 51, 61, 0.12);
+    border-radius: 8px;
+    box-shadow: 0 10px 24px -8px rgba(35, 51, 61, 0.2);
+    padding: 4px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.dropdown-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: var(--heading-color);
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 8px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(35, 51, 61, 0.08);
+}
+
+.page-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+}
+
+.page-header {
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 16px;
+}
+
+.page-title {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--heading-color);
+    line-height: 1.25;
+}
+
+.page-subtitle {
+    font-size: 0.85rem;
+    color: var(--subtitle-color);
+    letter-spacing: 0.02em;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .page-container {
+        padding: 40px 28px 80px;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+}
+
+.event-card {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 18px 16px;
+    border-radius: var(--card-radius);
+    background-color: var(--card-bg);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 1px 2px rgba(35, 51, 61, 0.04);
+    transform: translateY(0) scale(1);
+    transition:
+        background-color var(--transition-speed) var(--transition-ease),
+        box-shadow var(--transition-speed) var(--transition-ease),
+        transform 0.25s var(--transition-ease);
+}
+
+/* 滑鼠懸停時的微幅浮起效果 */
+.event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -10px rgba(35, 51, 61, 0.22);
+}
+
+/* 點擊按壓瞬間的回饋感 */
+.event-card:active {
+    transform: scale(0.985);
+}
+
+/* 已選取（.is-active）狀態：微幅上移與主題色柔和陰影 */
+.event-card.is-active {
+    transform: translateY(-2px);
+    box-shadow: var(--active-shadow);
+}
+
+/* 鍵盤操作時的可見焦點框 */
+.event-card:focus-visible {
+    outline: 2px solid var(--heading-color);
+    outline-offset: 2px;
+}
+
+/* 左側圓形打勾圖示 */
+.card-check {
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background-color: var(--check-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        background-color var(--transition-speed) var(--transition-ease),
+        transform 0.25s var(--transition-ease);
+}
+
+.card-check svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+/* 點擊瞬間由 JS 觸發的彈跳動畫 class */
+.card-check.is-popping {
+    animation: checkPop 0.42s var(--transition-ease);
+}
+
+@keyframes checkPop {
+    0% {
+        transform: scale(0.8);
+    }
+    50% {
+        transform: scale(1.18);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 中間文字內容區 */
+.card-body {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 日期膠囊標籤 */
+.card-date {
+    display: inline-block;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    padding: 3px 10px;
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    transition:
+        background-color var(--transition-speed) var(--transition-ease),
+        color var(--transition-speed) var(--transition-ease);
+}
+
+/* 卡片標題 */
+.card-title {
+    margin-top: 8px;
+    font-size: 1.25rem;
+    font-weight: bolder;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--title-color);
+    transform-origin: left center;
+    transition:
+        color var(--transition-speed) var(--transition-ease),
+        font-weight 0.2s ease,
+        letter-spacing var(--transition-speed) var(--transition-ease),
+        transform var(--transition-speed) var(--transition-ease);
+}
+
+/* 選取後：加刪除線 */
+.event-card.is-active .card-title {
+    text-decoration: line-through;
+}
+
+/* 可展開／收合的細節容器（使用 grid-template-rows 達成平滑高度動畫） */
+.card-details-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+    grid-template-rows var(--transition-speed) var(--transition-ease),
+    opacity 0.3s ease,
+    transform var(--transition-speed) var(--transition-ease);
+}
+
+.event-card.is-active .card-details-wrapper {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-details-inner {
+    overflow: hidden;
+}
+
+.card-details {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--detail-color);
+    transition: color var(--transition-speed) var(--transition-ease);
+}
+
+/* 右側箭頭（>） */
+.card-chevron {
+    flex-shrink: 0;
+    align-self: center;
+    width: 18px;
+    height: 18px;
+    color: var(--chevron-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition-speed) var(--transition-ease);
+}
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(16px);
+    padding: 10px 20px;
+    border-radius: 999px;
+    background-color: rgba(35, 51, 61, 0.9);
+    color: #f4f7f9;
+    font-size: 0.88rem;
+    letter-spacing: 0.03em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s var(--transition-ease);
+    z-index: 50;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
